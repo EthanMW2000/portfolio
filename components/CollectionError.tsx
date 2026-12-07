@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-export default function CollectionError({ reset }: { reset: () => void }) {
+export default function CollectionError() {
   return (
     <>
       <header className="collection-heading">
@@ -22,7 +22,7 @@ export default function CollectionError({ reset }: { reset: () => void }) {
       <div className="empty-state">
         <h2>Let’s give it another try.</h2>
         <p>A little pause doesn’t have to be the end of the story.</p>
-        <button type="button" className="button button-dark" onClick={reset}>
+        <button type="button" className="button button-dark" onClick={() => window.location.reload()}>
           Try again ↗
         </button>
         <div style={{ marginTop: 22 }}>
