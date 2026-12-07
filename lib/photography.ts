@@ -1,8 +1,28 @@
-import { listFolder, listAlbumFolders, buildPhoto } from "@/lib/s3";
+import { listFolder, listAlbumFolders, buildPhoto, parseExif } from "@/lib/s3";
 import type { Album, Photo } from "@/types";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { webKeyForThumbnail } from "@/lib/photo-key";
 
 const thumbnailPrefix = process.env.S3_THUMBNAIL_PREFIX!;
+
+// Public camera settings are only available for images actually published in the gallery.
+// Keys are mapped to our own bucket; no visitor-supplied URL is ever fetched.
+export const getPhotoExif = unstable_cache(
+  async (key: string) => {
+    const webKey = webKeyForThumbnail(
+      key,
+      thumbnailPrefix,
+      process.env.S3_WEB_PREFIX,
+    );
+    if (!webKey) return null;
+    const published = await listFolder(key);
+    if (!published.includes(key)) return null;
+    return parseExif(webKey);
+  },
+  ["published-photo-exif"],
+  { revalidate: 86400 },
+);
 
 export const getAlbums = cache(async (): Promise<Album[]> => {
   const albumNames = await listAlbumFolders();

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isPhotographyWebKey } from "../lib/photo-key.ts";
+import { isPhotographyWebKey, webKeyForThumbnail } from "../lib/photo-key.ts";
 
 test("only generated images under the configured web prefix are allowed", () => {
   assert.equal(
@@ -13,6 +13,30 @@ test("only generated images under the configured web prefix are allowed", () => 
   );
   assert.equal(isPhotographyWebKey("web/an-album/photo.png", undefined), false);
   assert.equal(isPhotographyWebKey("web/an-album/photo.png", ""), false);
+});
+
+test("public metadata maps only published-thumbnail key shapes to generated images", () => {
+  assert.equal(
+    webKeyForThumbnail(
+      "thumbnails/table-rock-23/TRL23-05.webp",
+      "thumbnails/",
+      "web/",
+    ),
+    "web/table-rock-23/TRL23-05.webp",
+  );
+  for (const key of [
+    "https://localhost/photo.webp",
+    "web/album/photo.webp",
+    "thumbnails/../secret/photo.webp",
+    "thumbnails/album/%2fsecret.webp",
+    "thumbnails/album/photo.webp?x=1",
+  ]) {
+    assert.equal(webKeyForThumbnail(key, "thumbnails/", "web/"), null, key);
+  }
+  assert.equal(
+    webKeyForThumbnail("thumbnails/a/image.webp", undefined, "web/"),
+    null,
+  );
 });
 
 test("URLs, private resources, and alternate schemes are rejected", () => {

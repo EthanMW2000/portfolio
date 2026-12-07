@@ -54,37 +54,24 @@ export default function Lightbox({
 
   useEffect(() => {
     setExif(null);
-    // Read metadata in the browser, never proxy a visitor-supplied URL on the server.
+    // Same-origin metadata for published gallery keys avoids CDN CORS restrictions.
     const controller = new AbortController();
     async function readExif() {
       try {
-        const [{ default: exifr }, response] = await Promise.all([
-          import("exifr"),
-          fetch(photo.webUrl, { signal: controller.signal }),
-        ]);
+        const response = await fetch(
+          `/api/photography?mode=metadata&key=${encodeURIComponent(photo.key)}`,
+          { signal: controller.signal },
+        );
         if (!response.ok) return;
-        const raw = await exifr.parse(await response.blob());
-        if (!raw || controller.signal.aborted) return;
-        const exposure = raw.ExposureTime;
-        setExif({
-          camera: raw.Model ?? raw.Make ?? null,
-          focalLength: raw.FocalLength ? `${raw.FocalLength}mm` : null,
-          aperture: raw.FNumber ? `f/${raw.FNumber}` : null,
-          shutterSpeed: exposure
-            ? exposure >= 1
-              ? `${exposure}s`
-              : `1/${Math.round(1 / exposure)}s`
-            : null,
-          iso: raw.ISO ?? null,
-          dateTaken: raw.DateTimeOriginal?.toISOString() ?? null,
-        });
+        const metadata: ExifData = await response.json();
+        if (!controller.signal.aborted) setExif(metadata);
       } catch {
-        /* Metadata is optional; cross-origin images can still be viewed. */
+        /* Metadata is optional; photographs can still be viewed. */
       }
     }
     void readExif();
     return () => controller.abort();
-  }, [photo.webUrl]);
+  }, [photo.key]);
 
   const album = photo.album.replace(/[-_]/g, " ");
   return (

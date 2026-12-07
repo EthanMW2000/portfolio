@@ -38,5 +38,7 @@ npm run build
 ```
 
 The EXIF admin endpoint accepts authenticated requests with a gallery object `key`
-under `S3_WEB_PREFIX`, not a URL. Public photo viewing reads optional EXIF metadata
-in the browser; it never proxies arbitrary image URLs through the server.
+under `S3_WEB_PREFIX`, not a URL. Public photo viewing reads optional camera settings
+through `mode=metadata` on the photography API. This accepts a validated thumbnail
+key, checks that the image is published in the gallery, and reads only its generated
+image from the configured S3 bucket. No endpoint proxies visitor-supplied URLs.
