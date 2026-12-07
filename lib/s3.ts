@@ -1,9 +1,14 @@
-import { ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
+import {
+  GetObjectCommand,
+  ListObjectsV2Command,
+  PutObjectCommand,
+} from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import sharp from "sharp";
 import exifr from "exifr";
 import type { ExifData, Photo } from "@/types";
 import { buildS3Client, bucket, cdnUrl } from "@/lib/aws";
+import { isPhotographyWebKey } from "@/lib/photo-key";
 
 const s3 = buildS3Client();
 const thumbnailPrefix = process.env.S3_THUMBNAIL_PREFIX!;
@@ -48,10 +53,38 @@ export async function listAlbumFolders(): Promise<string[]> {
     .map((p) => p.replace(thumbnailPrefix, "").replace(/\/$/, ""));
 }
 
-export async function parseExif(url: string): Promise<ExifData> {
+export async function isPublishedPhoto(thumbnailKey: string): Promise<boolean> {
+  const response = await s3.send(
+    new ListObjectsV2Command({
+      Bucket: bucket,
+      Prefix: thumbnailKey,
+      MaxKeys: 1,
+    }),
+    { abortSignal: AbortSignal.timeout(10000) },
+  );
+  return (
+    response.Contents?.some((object) => object.Key === thumbnailKey) ?? false
+  );
+}
+
+export async function parseExif(key: string): Promise<ExifData> {
+  if (!isPhotographyWebKey(key, webPrefix))
+    throw new Error("Invalid photography key");
   try {
-    const response = await fetch(url);
-    const buffer = Buffer.from(await response.arrayBuffer());
+    // Read only from our configured bucket. Never fetch a URL supplied by a visitor.
+    const maxBytes = 20 * 1024 * 1024;
+    const response = await s3.send(
+      new GetObjectCommand({
+        Bucket: bucket,
+        Key: key,
+        Range: `bytes=0-${maxBytes}`,
+      }),
+      { abortSignal: AbortSignal.timeout(10000) },
+    );
+    if (!response.Body || (response.ContentLength ?? 0) > maxBytes)
+      return emptyExif();
+    const buffer = Buffer.from(await response.Body.transformToByteArray());
+    if (buffer.length > maxBytes) return emptyExif();
     const metadata = await sharp(buffer).metadata();
 
     if (!metadata.exif) return emptyExif();
@@ -101,9 +134,7 @@ export async function getUploadPresignedUrl(key: string): Promise<string> {
 }
 
 function extractAlbum(key: string): string {
-  const withoutPrefix = key
-    .replace(thumbnailPrefix, "")
-    .replace(webPrefix, "");
+  const withoutPrefix = key.replace(thumbnailPrefix, "").replace(webPrefix, "");
   const parts = withoutPrefix.split("/");
   return parts.length > 1 ? parts[0] : "";
 }

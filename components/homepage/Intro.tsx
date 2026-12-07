@@ -1,56 +1,36 @@
-import Container from "@mui/material/Container";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import Image from "next/image";
+import Icon from "@/components/Icon";
 
 export function Intro() {
   return (
-    <Box
-      id="home"
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "linear-gradient(170deg, #1b2541 0%, #0f1729 100%)",
-        color: "#fff",
-      }}
-    >
-      <Container maxWidth="md">
-        <Typography variant="h1" sx={{ color: "#fff", mb: 1 }}>
-          Ethan Wells
-        </Typography>
-        <Typography variant="h2" sx={{ color: "rgba(255,255,255,0.7)", mb: 3 }}>
-          Software Engineer
-        </Typography>
-
-        <Typography
-          variant="body1"
-          sx={{ fontSize: "1.125rem", maxWidth: 560, color: "rgba(255,255,255,0.8)" }}
-        >
-          I build across the <strong>full stack</strong> — from frontend
-          interfaces to APIs, databases, and <strong>cloud infrastructure</strong>.
-        </Typography>
-
-        <Button
-          variant="contained"
-          href="#about"
-          endIcon={<ArrowForwardIcon />}
-          size="large"
-          sx={{
-            mt: 4,
-            bgcolor: "rgba(255,255,255,0.15)",
-            color: "#fff",
-            border: "1px solid rgba(255,255,255,0.25)",
-            "&:hover": {
-              bgcolor: "rgba(255,255,255,0.25)",
-            },
-          }}
-        >
-          Discover More
-        </Button>
-      </Container>
-    </Box>
+    <section className="home-hero content-width" aria-labelledby="hero-heading">
+      <div className="hero-copy">
+        <p className="eyebrow">AI SOLUTIONS & ENGINEERING · MOLEX</p>
+        <h1 id="hero-heading">Hi, I’m Ethan.</h1>
+        <p className="hero-description">
+          I work on AI tools at Molex. Here you’ll find a bit about my work, my
+          photos, and my record collection.
+        </p>
+        <div className="hero-actions">
+          <a className="button button-dark" href="#work">
+            About my work <Icon name="arrow-down" />
+          </a>
+          <a className="text-link" href="mailto:ethanmw2000@gmail.com">
+            Email me <Icon name="mail" />
+          </a>
+        </div>
+      </div>
+      <figure className="hero-portrait">
+        <div className="portrait-image">
+          <Image
+            src="/professional-headshot.jpeg"
+            alt="Ethan Wells"
+            fill
+            priority
+            sizes="(max-width: 700px) 85vw, 380px"
+          />
+        </div>
+      </figure>
+    </section>
   );
 }

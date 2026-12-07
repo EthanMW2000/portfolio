@@ -534,7 +534,7 @@ export default function VinylAdmin() {
                       </Box>
                       <ListItemText
                         primary={record.title}
-                        secondary={`${record.artist}${record.year ? ` (${record.year})` : ""} — ${record.trackCount} tracks${record.audioComplete ? " ✓ audio" : ""}${!record.coverUrl ? " — no cover" : ""}`}
+                        secondary={`${record.artist}${record.year ? ` (${record.year})` : ""} — ${record.trackCount} tracks${record.audioComplete ? " — audio complete" : ""}${!record.coverUrl ? " — no cover" : ""}`}
                       />
                       <Stack direction="row" spacing={0.5}>
                         <IconButton

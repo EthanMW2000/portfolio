@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import Box from "@mui/material/Box";
 import MasonryItem from "./MasonryItem";
 import Lightbox from "./Lightbox";
@@ -13,6 +13,7 @@ interface MasonryGridProps {
 
 export default function MasonryGrid({ photos }: MasonryGridProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
 
   const handleOpen = useCallback((index: number) => {
     setSelectedIndex(index);
@@ -20,25 +21,29 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
 
   const handleClose = useCallback(() => {
     setSelectedIndex(null);
+    requestAnimationFrame(() =>
+      trigger.current?.focus({ preventScroll: true }),
+    );
   }, []);
 
   const handlePrev = useCallback(() => {
     setSelectedIndex((prev) =>
-      prev !== null ? (prev - 1 + photos.length) % photos.length : null
+      prev !== null ? (prev - 1 + photos.length) % photos.length : null,
     );
   }, [photos.length]);
 
   const handleNext = useCallback(() => {
     setSelectedIndex((prev) =>
-      prev !== null ? (prev + 1) % photos.length : null
+      prev !== null ? (prev + 1) % photos.length : null,
     );
   }, [photos.length]);
 
   if (photos.length === 0) {
     return (
-      <Box sx={{ py: 4, textAlign: "center", color: "text.secondary" }}>
-        No photos found.
-      </Box>
+      <div className="empty-state">
+        <h2>No photos yet</h2>
+        <p>No photographs in this collection yet.</p>
+      </div>
     );
   }
 
@@ -46,11 +51,11 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
     <>
       <Box
         sx={{
-          columnCount: { xs: 1, sm: 2, md: 3 },
-          columnGap: 2,
+          columnCount: { xs: 2, md: 3 },
+          columnGap: { xs: 1.5, sm: 2.5 },
           "& > *": {
             breakInside: "avoid",
-            mb: 2,
+            mb: { xs: 1.5, sm: 2.5 },
           },
         }}
       >
@@ -58,7 +63,11 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
           <MasonryItem
             key={photo.key}
             photo={photo}
-            onClick={() => handleOpen(index)}
+            index={index}
+            onClick={(event) => {
+              trigger.current = event.currentTarget;
+              handleOpen(index);
+            }}
           />
         ))}
       </Box>
@@ -66,6 +75,8 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
       {selectedIndex !== null && (
         <Lightbox
           photo={photos[selectedIndex]}
+          index={selectedIndex}
+          total={photos.length}
           onClose={handleClose}
           onPrev={handlePrev}
           onNext={handleNext}

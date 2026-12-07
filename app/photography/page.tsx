@@ -1,34 +1,42 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
 import AlbumCard from "@/components/photography/AlbumCard";
+import PhotoNav from "@/components/photography/PhotoNav";
 import { getAlbums } from "@/lib/photography";
 
 export default async function PhotographyPage() {
   const albums = await getAlbums();
-
+  const photoCount = albums.reduce((sum, album) => sum + album.photoCount, 0);
   return (
     <>
-      <Typography variant="h3" color="text.primary" sx={{ mb: 3, fontWeight: 700 }}>
-        Photography
-      </Typography>
+      <header className="collection-heading">
+        <div>
+          <p className="eyebrow">PHOTOGRAPHY</p>
+          <h1>My photos</h1>
+          <p className="body-copy">
+            Photos I’ve taken, organized by album. Open a photo to see it full
+            size and check the camera settings.
+          </p>
+        </div>
+        <div className="collection-aside">
+          <span className="big-number">
+            {String(photoCount).padStart(2, "0")}
+          </span>
+          <span className="eyebrow">PHOTOS</span>
+        </div>
+      </header>
+      <PhotoNav />
       {albums.length === 0 ? (
-        <Typography color="text.secondary">No albums yet.</Typography>
+        <div className="empty-state">
+          <h2>No albums yet</h2>
+          <p>I haven’t added any photos here yet.</p>
+        </div>
       ) : (
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "repeat(2, 1fr)",
-              md: "repeat(3, 1fr)",
-            },
-            gap: 3,
-          }}
+        <div
+          className={`album-grid ${albums.length === 1 ? "single-album" : ""}`}
         >
-          {albums.map((album) => (
-            <AlbumCard key={album.slug} album={album} />
+          {albums.map((album, index) => (
+            <AlbumCard key={album.slug} album={album} index={index} />
           ))}
-        </Box>
+        </div>
       )}
     </>
   );

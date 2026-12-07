@@ -1,0 +1,56 @@
+import Image from "next/image";
+import Link from "next/link";
+import Icon from "@/components/Icon";
+
+export default function Beyond() {
+  return (
+    <section id="beyond" className="beyond-section content-width ruled-section">
+      <div className="section-heading">
+        <p className="eyebrow">OUTSIDE WORK</p>
+        <h2>Photos and records</h2>
+        <p className="body-copy">
+          I take photos and collect vinyl. Both collections are here.
+        </p>
+      </div>
+      <div className="interest-grid">
+        <Link href="/photography" className="interest-link">
+          <div className="interest-visual photo-visual">
+            <Image
+              src="/table-rock.webp"
+              alt="A photograph from Ethan’s Table Rock collection"
+              fill
+              sizes="(max-width: 700px) 90vw, 50vw"
+            />
+            <span className="visual-tag">TABLE ROCK</span>
+          </div>
+          <div className="interest-caption">
+            <div>
+              <h3>Photography</h3>
+            </div>
+            <span className="round-arrow" aria-hidden="true">
+              <Icon name="arrow-right" />
+            </span>
+          </div>
+        </Link>
+        <Link href="/vinyl" className="interest-link">
+          <div className="interest-visual record-preview">
+            <Image
+              src="https://d3nlnb6o0sfl9e.cloudfront.net/vinyl/covers/d380ffc0-d51c-46ed-be0c-53e5399f67d7.jpg"
+              alt="Portrait in Jazz by Bill Evans Trio, from my collection"
+              fill
+              sizes="(max-width: 700px) 90vw, 50vw"
+            />
+          </div>
+          <div className="interest-caption">
+            <div>
+              <h3>Vinyl collection</h3>
+            </div>
+            <span className="round-arrow" aria-hidden="true">
+              <Icon name="arrow-right" />
+            </span>
+          </div>
+        </Link>
+      </div>
+    </section>
+  );
+}

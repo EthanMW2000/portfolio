@@ -15,7 +15,8 @@ export default function ExifStrip({ exif }: ExifStripProps) {
   if (exif.camera) chips.push({ label: exif.camera, key: "camera" });
   if (exif.focalLength) chips.push({ label: exif.focalLength, key: "focal" });
   if (exif.aperture) chips.push({ label: exif.aperture, key: "aperture" });
-  if (exif.shutterSpeed) chips.push({ label: exif.shutterSpeed, key: "shutter" });
+  if (exif.shutterSpeed)
+    chips.push({ label: exif.shutterSpeed, key: "shutter" });
   if (exif.iso) chips.push({ label: `ISO ${exif.iso}`, key: "iso" });
 
   if (chips.length === 0) return null;
