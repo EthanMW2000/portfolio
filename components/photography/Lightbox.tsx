@@ -121,7 +121,7 @@ export default function Lightbox({
           )}
           {imageState === "error" && (
             <p className="lightbox-message" role="status">
-              This photograph couldn’t load. Try the next frame.
+              This photo couldn’t load. Try another photo.
             </p>
           )}
           <img
@@ -145,7 +145,7 @@ export default function Lightbox({
           >
             ← <span>Previous</span>
           </button>
-          <span className="lightbox-hint">A MOMENT, WORTH KEEPING.</span>
+          <span className="lightbox-hint">← → to browse · Esc to close</span>
           <button
             type="button"
             onClick={onNext}
