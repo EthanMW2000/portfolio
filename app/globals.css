@@ -582,12 +582,12 @@ h2 em {
 }
 .collection-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 28px;
   border-block: 1px solid var(--line);
   align-items: center;
   min-height: 61px;
   margin-bottom: 32px;
-  overflow-x: auto;
 }
 .collection-tabs a {
   white-space: nowrap;
@@ -1053,6 +1053,10 @@ h2 em {
   .hero-actions {
     gap: 18px;
   }
+  .hero-portrait {
+    width: calc(100% - 24px);
+    margin-right: 20px;
+  }
   .button {
     padding: 14px 17px;
     gap: 15px;
@@ -1141,6 +1145,7 @@ h2 em {
     max-width: 340px;
     justify-self: center;
     margin-block: 8px;
+    margin-inline: 0;
   }
   .portrait-image {
     aspect-ratio: 1.1;
@@ -1250,8 +1255,15 @@ h2 em {
     display: none;
   }
   .collection-tabs {
-    gap: 25px;
+    gap: 0 25px;
     margin-bottom: 25px;
+  }
+  .collection-tabs .tab-divider {
+    display: none;
+  }
+  .collection-tabs > .eyebrow {
+    flex-basis: 100%;
+    padding-bottom: 16px;
   }
   .collection-tabs a {
     font-size: 11px;
