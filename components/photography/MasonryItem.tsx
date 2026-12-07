@@ -2,6 +2,7 @@
 "use client";
 
 import type { Photo } from "@/types";
+import type { MouseEventHandler } from "react";
 
 export default function MasonryItem({
   photo,
@@ -9,7 +10,7 @@ export default function MasonryItem({
   index,
 }: {
   photo: Photo;
-  onClick: () => void;
+  onClick: MouseEventHandler<HTMLButtonElement>;
   index: number;
 }) {
   const album = photo.album.replace(/[-_]/g, " ");

@@ -13,7 +13,9 @@ export default function SiteNav() {
   const pathname = usePathname();
   return (
     <header className="site-header">
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <div className="site-nav content-width">
         <Link href="/" className="wordmark" aria-label="Ethan Wells home">
           ew<span>.</span>

@@ -18,7 +18,11 @@ export default function PhotographyLayout({
   return (
     <>
       <SiteNav />
-      <main id="main-content" tabIndex={-1} className="collection-main content-width">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="collection-main content-width"
+      >
         {children}
       </main>
       <SiteFooter />

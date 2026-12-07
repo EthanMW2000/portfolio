@@ -78,7 +78,6 @@ export default function Lightbox({
     <Modal
       open
       onClose={onClose}
-      aria-labelledby="lightbox-title"
       sx={{
         display: "grid",
         placeItems: "center",
@@ -87,6 +86,9 @@ export default function Lightbox({
     >
       <Box
         className="lightbox-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightbox-title"
         tabIndex={-1}
         sx={{
           outline: 0,

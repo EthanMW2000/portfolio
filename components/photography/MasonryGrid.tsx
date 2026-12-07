@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import Box from "@mui/material/Box";
 import MasonryItem from "./MasonryItem";
 import Lightbox from "./Lightbox";
@@ -13,6 +13,7 @@ interface MasonryGridProps {
 
 export default function MasonryGrid({ photos }: MasonryGridProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
 
   const handleOpen = useCallback((index: number) => {
     setSelectedIndex(index);
@@ -20,6 +21,9 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
 
   const handleClose = useCallback(() => {
     setSelectedIndex(null);
+    requestAnimationFrame(() =>
+      trigger.current?.focus({ preventScroll: true }),
+    );
   }, []);
 
   const handlePrev = useCallback(() => {
@@ -60,7 +64,10 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
             key={photo.key}
             photo={photo}
             index={index}
-            onClick={() => handleOpen(index)}
+            onClick={(event) => {
+              trigger.current = event.currentTarget;
+              handleOpen(index);
+            }}
           />
         ))}
       </Box>
