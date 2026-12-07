@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import type { Album } from "@/types";
 
 export default function AlbumCard({
@@ -36,7 +37,7 @@ export default function AlbumCard({
           </p>
         </div>
         <span className="round-arrow" aria-hidden="true">
-          ↗
+          <Icon name="arrow-right" />
         </span>
       </div>
     </Link>

@@ -2,6 +2,7 @@
 "use client";
 
 import type { Photo } from "@/types";
+import Icon from "@/components/Icon";
 import type { MouseEventHandler } from "react";
 
 export default function MasonryItem({
@@ -27,7 +28,7 @@ export default function MasonryItem({
         loading="lazy"
       />
       <span className="photo-open" aria-hidden="true">
-        ↗
+        <Icon name="expand" />
       </span>
     </button>
   );

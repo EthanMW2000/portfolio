@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 export default function CollectionError() {
   return (
@@ -20,7 +21,7 @@ export default function CollectionError() {
           className="button button-dark"
           onClick={() => window.location.reload()}
         >
-          Try again ↗
+          Try again <Icon name="refresh" />
         </button>
         <div style={{ marginTop: 22 }}>
           <Link className="text-link" href="/">

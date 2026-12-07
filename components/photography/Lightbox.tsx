@@ -6,6 +6,7 @@ import Modal from "@mui/material/Modal";
 import Box from "@mui/material/Box";
 import ExifStrip from "./ExifStrip";
 import type { ExifData, Photo } from "@/types";
+import Icon from "@/components/Icon";
 
 interface Props {
   photo: Photo;
@@ -110,7 +111,7 @@ export default function Lightbox({
             </span>
           </span>
           <button type="button" onClick={onClose} aria-label="Close photograph">
-            Close <span aria-hidden="true">×</span>
+            Close <Icon name="close" />
           </button>
         </div>
         <div className="lightbox-image">
@@ -143,16 +144,18 @@ export default function Lightbox({
             disabled={!hasPrev}
             aria-label="Previous photograph"
           >
-            ← <span>Previous</span>
+            <Icon name="arrow-left" /> <span>Previous</span>
           </button>
-          <span className="lightbox-hint">← → to browse · Esc to close</span>
+          <span className="lightbox-hint">
+            Arrow keys to browse · Esc to close
+          </span>
           <button
             type="button"
             onClick={onNext}
             disabled={!hasNext}
             aria-label="Next photograph"
           >
-            <span>Next</span> →
+            <span>Next</span> <Icon name="arrow-right" />
           </button>
         </div>
         {exif && <ExifStrip exif={exif} />}

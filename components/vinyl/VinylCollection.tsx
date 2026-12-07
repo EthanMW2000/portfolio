@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import VinylCard from "./VinylCard";
 import type { VinylRecord, VinylCollectionStats } from "@/types";
+import Icon from "@/components/Icon";
 
 type SortBy = "recent" | "title" | "artist" | "year";
 
@@ -58,7 +59,7 @@ export default function VinylCollection({
       </header>
       <div className="collection-toolbar">
         <label className="record-search">
-          <span aria-hidden="true">⌕</span>
+          <Icon name="search" />
           <input
             type="search"
             value={search}
@@ -106,7 +107,7 @@ export default function VinylCollection({
               className="button button-dark"
               onClick={() => setSearch("")}
             >
-              Clear search <span aria-hidden="true">↗</span>
+              Clear search <Icon name="close" />
             </button>
           )}
         </div>

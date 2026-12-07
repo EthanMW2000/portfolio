@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import type { VinylRecordWithTracks } from "@/types";
 
 function duration(seconds: number | null) {
@@ -16,7 +17,7 @@ export default function VinylDetail({
   return (
     <>
       <Link className="back-link" href="/vinyl">
-        ← Back to the collection
+        <Icon name="arrow-left" /> Back to the collection
       </Link>
       <article className="record-detail">
         <div className="record-cover">

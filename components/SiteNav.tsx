@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Icon from "@/components/Icon";
 
 const links = [
   { href: "/", label: "Home" },
@@ -37,7 +38,7 @@ export default function SiteNav() {
           })}
         </nav>
         <a href="mailto:ethanmw2000@gmail.com" className="nav-contact">
-          Say hello <span aria-hidden="true">↗</span>
+          Say hello <Icon name="mail" />
         </a>
       </div>
     </header>

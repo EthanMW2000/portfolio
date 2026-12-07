@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import MasonryGrid from "@/components/photography/MasonryGrid";
 import PhotoNav from "@/components/photography/PhotoNav";
 import { getAlbumPhotos } from "@/lib/photography";
@@ -18,7 +19,7 @@ export default async function AlbumPage({
   return (
     <>
       <Link className="back-link" href="/photography">
-        ← Back to the albums
+        <Icon name="arrow-left" /> Back to the albums
       </Link>
       <header className="collection-heading">
         <div>

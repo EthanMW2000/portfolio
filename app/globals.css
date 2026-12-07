@@ -117,13 +117,17 @@ button {
   left: 0;
   right: 0;
 }
+.icon {
+  flex-shrink: 0;
+  vertical-align: -0.2em;
+}
 .nav-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 13px;
   border-bottom: 1px solid var(--ink);
   padding-block: 7px;
-}
-.nav-contact span {
-  margin-left: 15px;
 }
 .eyebrow {
   font-size: 11px;
@@ -180,12 +184,12 @@ button {
   border-color: var(--accent);
 }
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 12px;
   border-bottom: 1px solid var(--ink);
   padding-bottom: 5px;
-}
-.text-link span {
-  margin-left: 15px;
 }
 .hero-portrait {
   max-width: 340px;
@@ -275,8 +279,17 @@ h2 {
 .project-row h3 a:hover {
   color: var(--accent);
 }
-.project-row h3 span {
-  font-size: 17px;
+.project-title-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.project-title-link:hover {
+  text-decoration-color: var(--accent);
+}
+.project-title-link .icon {
+  margin-left: 5px;
   color: var(--accent);
 }
 .project-row p:not(.eyebrow) {
@@ -436,6 +449,15 @@ h2 {
 }
 .site-footer > span:nth-child(2) {
   margin-right: auto;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.site-footer a .icon {
+  width: 14px;
+  height: 14px;
 }
 .collection-main {
   min-height: 70vh;
@@ -613,9 +635,6 @@ h2 {
   align-items: center;
   gap: 12px;
 }
-.record-search > span {
-  font-size: 22px;
-}
 .record-search input {
   min-width: 0;
   width: 100%;
@@ -730,7 +749,9 @@ h2 {
 .back-link {
   font-size: 11px;
   color: var(--muted);
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 42px;
 }
 .record-detail {
@@ -857,15 +878,14 @@ h2 {
 }
 .lightbox-top button,
 .lightbox-bottom button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   background: none;
   border: 1px solid #ffffff50;
   color: #f6f4ed;
   font-size: 11px;
   padding: 11px 16px;
-}
-.lightbox-top button span {
-  font-size: 20px;
-  margin-left: 20px;
 }
 .lightbox-image {
   position: relative;

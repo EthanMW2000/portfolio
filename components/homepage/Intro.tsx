@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Icon from "@/components/Icon";
 
 export function Intro() {
   return (
@@ -12,10 +13,10 @@ export function Intro() {
         </p>
         <div className="hero-actions">
           <a className="button button-dark" href="#work">
-            About my work <span aria-hidden="true">↓</span>
+            About my work <Icon name="arrow-down" />
           </a>
           <a className="text-link" href="mailto:ethanmw2000@gmail.com">
-            Email me <span aria-hidden="true">↗</span>
+            Email me <Icon name="mail" />
           </a>
         </div>
       </div>

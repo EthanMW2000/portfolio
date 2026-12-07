@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 export default function Beyond() {
   return (
@@ -27,7 +28,7 @@ export default function Beyond() {
               <h3>Photography</h3>
             </div>
             <span className="round-arrow" aria-hidden="true">
-              ↗
+              <Icon name="arrow-right" />
             </span>
           </div>
         </Link>
@@ -45,7 +46,7 @@ export default function Beyond() {
               <h3>Vinyl collection</h3>
             </div>
             <span className="round-arrow" aria-hidden="true">
-              ↗
+              <Icon name="arrow-right" />
             </span>
           </div>
         </Link>

@@ -1,8 +1,18 @@
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 const projects = [
   {
     number: "01",
+    title: "Deckbound",
+    category: "SIDE PROJECT",
+    description:
+      "My Riftbound card collection and deckbuilder app for web and iOS. I use it to keep track of cards and build decks from my collection.",
+    meta: "Riftbound TCG · Web & iOS",
+    href: "https://github.com/EthanMW2000/deckbound-public",
+  },
+  {
+    number: "02",
     title: "This photography site",
     category: "SIDE PROJECT",
     description:
@@ -11,7 +21,7 @@ const projects = [
     href: "/photography",
   },
   {
-    number: "02",
+    number: "03",
     title: "Raspberry Pi spectrum analyzer",
     category: "SIDE PROJECT",
     description:
@@ -26,7 +36,7 @@ export function Experience() {
     <section id="projects" className="work-section content-width ruled-section">
       <div className="section-heading">
         <p className="eyebrow">PROJECTS</p>
-        <h2>A couple of things I’ve built</h2>
+        <h2>Things I’ve built</h2>
       </div>
       <div className="project-list">
         {projects.map((project) => (
@@ -37,12 +47,20 @@ export function Experience() {
               <h3>
                 {project.href ? (
                   <Link
+                    className="project-title-link"
                     href={project.href}
                     {...(project.href.startsWith("https")
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
                   >
-                    {project.title} <span aria-hidden="true">↗</span>
+                    {project.title}{" "}
+                    <Icon
+                      name={
+                        project.href.startsWith("https")
+                          ? "external-link"
+                          : "arrow-right"
+                      }
+                    />
                   </Link>
                 ) : (
                   project.title
