@@ -55,10 +55,6 @@ button {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
-em {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-}
 .accent {
   color: var(--accent);
 }
@@ -90,14 +86,10 @@ em {
   gap: 20px;
 }
 .wordmark {
-  font-size: 43px;
-  font-weight: 700;
-  letter-spacing: -5px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
   line-height: 1;
-  padding-right: 6px;
-}
-.wordmark span {
-  color: var(--accent);
 }
 .site-nav nav {
   display: flex;
@@ -125,11 +117,6 @@ em {
   left: 0;
   right: 0;
 }
-.nav-number {
-  font-family: monospace;
-  font-size: 9px;
-  color: var(--muted);
-}
 .nav-contact {
   font-size: 13px;
   border-bottom: 1px solid var(--ink);
@@ -139,43 +126,31 @@ em {
   margin-left: 15px;
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 1.9px;
+  letter-spacing: 1px;
   line-height: 1.8;
-}
-.status-dot {
-  width: 7px;
-  height: 7px;
-  display: inline-block;
-  border-radius: 50%;
-  background: var(--green);
-  margin-right: 8px;
 }
 .home-hero {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   column-gap: 9%;
   align-items: center;
-  padding-top: 80px;
+  padding-block: 72px;
+  border-bottom: 1px solid var(--line);
 }
 .hero-copy h1 {
-  font-size: clamp(68px, 7.7vw, 112px);
+  font-size: clamp(44px, 5.3vw, 76px);
   font-weight: 500;
-  letter-spacing: -6px;
-  line-height: 0.99;
-  margin: 30px 0;
-}
-.hero-copy h1 em {
-  color: var(--accent);
-  letter-spacing: -3px;
-  font-size: 1.12em;
+  letter-spacing: -2.5px;
+  line-height: 1.12;
+  margin: 24px 0;
 }
 .hero-description {
   font-size: 17px;
   color: var(--muted);
-  max-width: 410px;
-  line-height: 1.85;
+  max-width: 440px;
+  line-height: 1.75;
 }
 .hero-actions {
   display: flex;
@@ -213,14 +188,10 @@ em {
   margin-left: 15px;
 }
 .hero-portrait {
-  max-width: 380px;
+  max-width: 340px;
   width: 100%;
   justify-self: end;
   position: relative;
-  padding: 12px;
-  border: 1px solid #c8cbbb;
-  transform: rotate(3deg);
-  background: #eeece2;
 }
 .portrait-image {
   aspect-ratio: 0.88;
@@ -231,45 +202,6 @@ em {
 .portrait-image img {
   object-fit: cover;
   object-position: 49% 42%;
-  filter: saturate(0.7);
-}
-.hero-portrait figcaption {
-  padding: 18px 4px 3px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.hero-portrait figcaption > span:first-child {
-  font-family: monospace;
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-.portrait-signature {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-size: 30px;
-}
-.portrait-index {
-  position: absolute;
-  top: 50%;
-  right: -30px;
-  writing-mode: vertical-rl;
-  font: 8px monospace;
-  letter-spacing: 1.5px;
-}
-.hero-bottom {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  margin-top: 85px;
-  padding-bottom: 28px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.hero-bottom a span {
-  margin-left: 12px;
-  color: var(--accent);
 }
 .ruled-section {
   padding-block: 96px;
@@ -284,14 +216,10 @@ em {
   padding-top: 10px;
 }
 h2 {
-  font-size: clamp(42px, 4.5vw, 66px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -2.6px;
-}
-h2 em {
-  font-size: 1.12em;
-  letter-spacing: -1.7px;
+  font-size: clamp(30px, 3.1vw, 44px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -1.2px;
 }
 .large-copy {
   font-size: 23px;
@@ -390,6 +318,17 @@ h2 em {
   object-fit: cover;
   transition: transform 0.6s;
 }
+.record-preview {
+  background: #e7e2d6;
+}
+.record-preview img {
+  object-fit: contain;
+  padding: 24px;
+  transition: transform 0.6s;
+}
+.interest-link:hover .record-preview img {
+  transform: scale(1.04);
+}
 .interest-link:hover .photo-visual img {
   transform: scale(1.04);
 }
@@ -407,44 +346,6 @@ h2 em {
   position: absolute;
   inset: 55% 0 0;
   background: linear-gradient(transparent, #0006);
-}
-.record-visual {
-  background: #d9decf;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.record-visual .visual-tag {
-  color: #424c3b;
-}
-.record-sleeve {
-  position: absolute;
-  width: 48%;
-  aspect-ratio: 1;
-  background: #b34e31;
-  color: #f5e9cc;
-  left: 16%;
-  top: 12%;
-  transform: rotate(-9deg);
-  padding: 6%;
-  box-shadow: 0 6px 14px #0002;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.record-sleeve > span {
-  font-weight: 600;
-  font-size: clamp(16px, 2.8vw, 39px);
-  line-height: 0.96;
-  letter-spacing: -1.5px;
-}
-.record-sleeve em {
-  font-size: 1.4em;
-}
-.record-sleeve small {
-  font-size: 5px;
-  letter-spacing: 0.7px;
 }
 .decorative-record {
   position: absolute;
@@ -472,9 +373,13 @@ h2 em {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: -2px;
+}
+.decorative-record > span::after {
+  content: "";
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
 }
 .interest-link:hover .decorative-record {
   transform: translateX(9%) rotate(40deg);
@@ -491,7 +396,7 @@ h2 em {
 }
 .interest-caption h3 {
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.8px;
   margin-top: 5px;
 }
@@ -512,15 +417,7 @@ h2 em {
   padding-block: 100px;
 }
 .contact-section h2 {
-  font-size: clamp(50px, 6.8vw, 94px);
-  margin: 28px 0;
-}
-.contact-section h2 a {
-  color: var(--accent);
-}
-.contact-section h2 a span {
-  font-size: 0.65em;
-  margin-left: 18px;
+  margin: 20px 0;
 }
 .site-footer {
   padding-block: 28px;
@@ -553,16 +450,11 @@ h2 em {
   padding-bottom: 40px;
 }
 .collection-heading h1 {
-  font-size: clamp(56px, 6.8vw, 96px);
-  line-height: 1.02;
-  letter-spacing: -4px;
-  font-weight: 400;
-  margin: 18px 0;
-}
-.collection-heading h1 em {
-  color: var(--accent);
-  font-size: 1.12em;
+  font-size: clamp(38px, 4.7vw, 66px);
+  line-height: 1.12;
   letter-spacing: -2px;
+  font-weight: 500;
+  margin: 18px 0;
 }
 .collection-heading .body-copy {
   max-width: 430px;
@@ -573,8 +465,7 @@ h2 em {
 }
 .collection-aside .big-number {
   display: block;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 80px;
+  font-size: 54px;
   line-height: 1;
 }
 .collection-aside .eyebrow {
@@ -863,10 +754,8 @@ h2 em {
   margin: 18px 0 10px;
 }
 .record-artist {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
   color: var(--accent);
-  font-size: 32px;
+  font-size: 26px;
 }
 .record-tracklist {
   border-collapse: collapse;
@@ -1041,10 +930,7 @@ h2 em {
     padding-top: 65px;
   }
   .hero-copy h1 {
-    font-size: 76px;
-    letter-spacing: -4px;
-  }
-  .hero-copy h1 em {
+    font-size: 50px;
     letter-spacing: -2px;
   }
   .hero-description {
@@ -1054,19 +940,12 @@ h2 em {
     gap: 18px;
   }
   .hero-portrait {
-    width: calc(100% - 24px);
-    margin-right: 20px;
+    width: 100%;
   }
   .button {
     padding: 14px 17px;
     gap: 15px;
     font-size: 11px;
-  }
-  .hero-portrait figcaption > span:first-child {
-    font-size: 6px;
-  }
-  .portrait-signature {
-    font-size: 26px;
   }
   .ruled-section {
     padding-block: 70px;
@@ -1102,35 +981,35 @@ h2 em {
   }
   .site-nav {
     min-height: 78px;
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 22px;
   }
   .wordmark {
-    font-size: 36px;
-    letter-spacing: -4px;
+    font-size: 20px;
+    letter-spacing: -0.5px;
   }
   .site-nav nav {
-    gap: 19px;
+    width: 100%;
+    justify-content: space-between;
+    gap: 20px;
   }
   .site-nav nav a {
-    font-size: 11px;
-    padding-block: 30px;
+    font-size: 13px;
+    padding-block: 22px 18px;
   }
-  .nav-number,
   .nav-contact {
     display: none;
   }
   .home-hero {
     grid-template-columns: 1fr;
-    padding-top: 46px;
-    row-gap: 44px;
+    padding-block: 42px;
+    row-gap: 32px;
   }
   .hero-copy h1 {
-    font-size: clamp(62px, 13vw, 90px);
-    letter-spacing: -3.5px;
+    font-size: clamp(40px, 9vw, 58px);
+    letter-spacing: -1.8px;
     margin-block: 25px;
-  }
-  .hero-copy h1 em {
-    letter-spacing: -2px;
   }
   .hero-description {
     font-size: 15px;
@@ -1141,7 +1020,7 @@ h2 em {
     margin-top: 26px;
   }
   .hero-portrait {
-    width: 78%;
+    width: 100%;
     max-width: 340px;
     justify-self: center;
     margin-block: 8px;
@@ -1150,28 +1029,13 @@ h2 em {
   .portrait-image {
     aspect-ratio: 1.1;
   }
-  .hero-portrait figcaption > span:first-child {
-    font-size: 7px;
-  }
-  .hero-bottom {
-    margin-top: 5px;
-    gap: 20px;
-    font-size: 9px;
-    padding-bottom: 22px;
-  }
-  .hero-bottom > span {
-    max-width: 155px;
-  }
-  .hero-bottom > a {
-    text-align: right;
-  }
   .eyebrow {
-    font-size: 9px;
-    letter-spacing: 1.5px;
+    font-size: 10px;
+    letter-spacing: 0.9px;
   }
   h2 {
-    font-size: 45px;
-    letter-spacing: -2px;
+    font-size: 32px;
+    letter-spacing: -1px;
   }
   .about-section,
   .work-section {
@@ -1206,18 +1070,8 @@ h2 em {
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  .record-sleeve > span {
-    font-size: 8vw;
-  }
-  .record-sleeve small {
-    font-size: 6px;
-  }
   .contact-section {
     padding-block: 60px;
-  }
-  .contact-section h2 {
-    font-size: 50px;
-    letter-spacing: -2px;
   }
   .contact-section .eyebrow {
     max-width: 230px;
@@ -1245,8 +1099,8 @@ h2 em {
     padding-bottom: 30px;
   }
   .collection-heading h1 {
-    font-size: 60px;
-    letter-spacing: -2.5px;
+    font-size: 40px;
+    letter-spacing: -1.5px;
   }
   .collection-heading .body-copy {
     max-width: 300px;

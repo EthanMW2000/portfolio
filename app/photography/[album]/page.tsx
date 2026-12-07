@@ -22,9 +22,8 @@ export default async function AlbumPage({
       </Link>
       <header className="collection-heading">
         <div>
-          <p className="eyebrow">02 / PHOTOGRAPHY / AN ALBUM</p>
+          <p className="eyebrow">PHOTOGRAPHY / ALBUM</p>
           <h1>{name}</h1>
-          <p className="body-copy">A few moments, kept together.</p>
         </div>
         <div className="collection-aside">
           <span className="big-number">

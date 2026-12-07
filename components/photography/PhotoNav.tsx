@@ -12,7 +12,7 @@ export default function PhotoNav() {
         className={pathname === "/photography" ? "active" : ""}
         aria-current={pathname === "/photography" ? "page" : undefined}
       >
-        The albums
+        Albums
       </Link>
       <Link
         href="/photography/all"
@@ -21,13 +21,6 @@ export default function PhotoNav() {
       >
         All photographs
       </Link>
-      <span className="tab-divider" aria-hidden="true" />
-      <span
-        className="eyebrow"
-        style={{ fontSize: 8, whiteSpace: "nowrap", color: "var(--muted)" }}
-      >
-        A PERSONAL PHOTO JOURNAL
-      </span>
     </nav>
   );
 }

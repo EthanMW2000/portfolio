@@ -41,7 +41,7 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
   if (photos.length === 0) {
     return (
       <div className="empty-state">
-        <h2>More moments to come.</h2>
+        <h2>No photos yet</h2>
         <p>No photographs in this collection yet.</p>
       </div>
     );

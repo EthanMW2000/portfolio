@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { ThemeRegistry } from "@/components/ThemeRegistry";
 import "./globals.css";
@@ -10,13 +10,6 @@ const sans = DM_Sans({
   display: "swap",
   variable: "--font-sans",
 });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-serif",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -24,12 +17,12 @@ export const metadata: Metadata = {
     template: "%s | Ethan Wells",
   },
   description:
-    "Software engineer at Molex, building with AI. A personal collection of work, photographs, and records.",
+    "Ethan Wells, AI solutions and engineering at Molex. My work, photography, and vinyl collection.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>
         <ThemeRegistry>{children}</ThemeRegistry>
         <Analytics />

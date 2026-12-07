@@ -16,7 +16,7 @@ export default function VinylDetail({
   return (
     <>
       <Link className="back-link" href="/vinyl">
-        ← Back to the listening room
+        ← Back to the collection
       </Link>
       <article className="record-detail">
         <div className="record-cover">
@@ -28,7 +28,7 @@ export default function VinylDetail({
           ) : (
             <div className="vinyl-placeholder">
               <span className="decorative-record" aria-hidden="true">
-                <span>ew.</span>
+                <span />
               </span>
             </div>
           )}

@@ -3,28 +3,19 @@ import Link from "next/link";
 const projects = [
   {
     number: "01",
-    title: "AI & industrial software",
-    category: "THE DAY JOB",
-    description:
-      "From connected operations and digital twins to AI-assisted workflows. Building software for the real world, not just the demo.",
-    meta: "Molex · Previously INVISTA & StaffWise",
-    href: null,
-  },
-  {
-    number: "02",
-    title: "A personal photography archive",
+    title: "This photography site",
     category: "SIDE PROJECT",
     description:
-      "A place for the moments I want to keep. A photography collection with an automated pipeline from full-resolution uploads to the web.",
-    meta: "Photography, from capture to collection",
+      "I built the gallery on this site to share my photos. Uploads are automatically resized for browsing, with camera settings available on each photo.",
+    meta: "Photo gallery & image processing",
     href: "/photography",
   },
   {
-    number: "03",
-    title: "Sound, made visible",
+    number: "02",
+    title: "Raspberry Pi spectrum analyzer",
     category: "SIDE PROJECT",
     description:
-      "A Raspberry Pi spectrum analyzer that turns music into a real-time visual experience. A small project at home beside the HiFi.",
+      "An audio visualizer for my HiFi. It runs on a Raspberry Pi, displays the music’s frequency spectrum, and identifies the song that’s playing.",
     meta: "Audio visualization & song identification",
     href: "https://github.com/EthanMW2000/spectrum-analyzer",
   },
@@ -32,14 +23,10 @@ const projects = [
 
 export function Experience() {
   return (
-    <section id="work" className="work-section content-width ruled-section">
+    <section id="projects" className="work-section content-width ruled-section">
       <div className="section-heading">
-        <p className="eyebrow">WORK & EXPLORATIONS</p>
-        <h2>
-          A few things
-          <br />
-          <em>I’ve worked on.</em>
-        </h2>
+        <p className="eyebrow">PROJECTS</p>
+        <h2>A couple of things I’ve built</h2>
       </div>
       <div className="project-list">
         {projects.map((project) => (

@@ -24,7 +24,7 @@ export default function VinylCard({
         ) : (
           <div className="vinyl-placeholder" aria-label="No album artwork">
             <span className="decorative-record" aria-hidden="true">
-              <span>ew.</span>
+              <span />
             </span>
           </div>
         )}

@@ -11,21 +11,17 @@ export default async function AllPhotosPage() {
     <>
       <header className="collection-heading">
         <div>
-          <p className="eyebrow">02 / THE PHOTO JOURNAL</p>
-          <h1>
-            The whole
-            <br />
-            <em>picture.</em>
-          </h1>
+          <p className="eyebrow">PHOTOGRAPHY</p>
+          <h1>All photos</h1>
           <p className="body-copy">
-            Every photograph, all in one place. Pick a frame and stay a while.
+            Every photo in the collection, without the albums.
           </p>
         </div>
         <div className="collection-aside">
           <span className="big-number">
             {String(photos.length).padStart(2, "0")}
           </span>
-          <span className="eyebrow">INDIVIDUAL MOMENTS</span>
+          <span className="eyebrow">PHOTOS</span>
         </div>
       </header>
       <PhotoNav />

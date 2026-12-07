@@ -37,15 +37,11 @@ export default function VinylCollection({
     <>
       <header className="collection-heading">
         <div>
-          <p className="eyebrow">03 / VINYL COLLECTION</p>
-          <h1>
-            The listening
-            <br />
-            <em>room.</em>
-          </h1>
+          <p className="eyebrow">VINYL</p>
+          <h1>My record collection</h1>
           <p className="body-copy">
-            Good records. Full albums. A growing collection of reasons to slow
-            down and turn it up.
+            The records I own. Search by album or artist, or open a record for
+            its track list.
           </p>
           <div className="collection-stats">
             <span>
@@ -58,10 +54,6 @@ export default function VinylCollection({
               <strong>{stats.totalTracks}</strong> tracks
             </span>
           </div>
-        </div>
-        <div className="collection-aside">
-          <span className="big-number">33⅓</span>
-          <span className="eyebrow">A DIFFERENT KIND OF SCROLLING</span>
         </div>
       </header>
       <div className="collection-toolbar">
@@ -76,7 +68,7 @@ export default function VinylCollection({
           />
         </label>
         <label className="sort-control">
-          On the shelf
+          Sort by
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortBy)}
@@ -92,7 +84,7 @@ export default function VinylCollection({
       <p className="results-count" role="status" aria-live="polite">
         {String(filtered.length).padStart(2, "0")}{" "}
         {filtered.length === 1 ? "RECORD" : "RECORDS"}
-        {search.trim() ? ` MATCHING “${search.trim()}”` : " ON THE SHELF"}
+        {search.trim() ? ` MATCHING “${search.trim()}”` : " IN THE COLLECTION"}
       </p>
       {filtered.length ? (
         <div className="vinyl-grid">
@@ -102,18 +94,11 @@ export default function VinylCollection({
         </div>
       ) : (
         <div className="empty-state">
-          <p className="eyebrow">
-            {search.trim() ? "NOT ON THIS SHELF" : "SIDE A"}
-          </p>
-          <h2>
-            {search.trim()
-              ? "Nothing in that groove."
-              : "The shelves are waiting."}
-          </h2>
+          <h2>{search.trim() ? "No records found" : "No records added yet"}</h2>
           <p>
             {search.trim()
               ? "Try another album title or artist."
-              : "The first records haven’t been added yet. Check back for a spin."}
+              : "I haven’t added any records here yet."}
           </p>
           {search.trim() && (
             <button

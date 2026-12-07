@@ -5,15 +5,10 @@ export default function Beyond() {
   return (
     <section id="beyond" className="beyond-section content-width ruled-section">
       <div className="section-heading">
-        <p className="eyebrow">AWAY FROM THE KEYBOARD</p>
-        <h2>
-          Looking closer.
-          <br />
-          <em>Listening longer.</em>
-        </h2>
+        <p className="eyebrow">OUTSIDE WORK</p>
+        <h2>Photos and records</h2>
         <p className="body-copy">
-          Not everything needs to be a project. Sometimes it’s a good photograph
-          or a record played all the way through.
+          I take photos and collect vinyl. Both collections are here.
         </p>
       </div>
       <div className="interest-grid">
@@ -25,11 +20,10 @@ export default function Beyond() {
               fill
               sizes="(max-width: 700px) 90vw, 50vw"
             />
-            <span className="visual-tag">THROUGH THE LENS</span>
+            <span className="visual-tag">TABLE ROCK</span>
           </div>
           <div className="interest-caption">
             <div>
-              <span className="eyebrow">A DIFFERENT PERSPECTIVE</span>
               <h3>Photography</h3>
             </div>
             <span className="round-arrow" aria-hidden="true">
@@ -38,25 +32,16 @@ export default function Beyond() {
           </div>
         </Link>
         <Link href="/vinyl" className="interest-link">
-          <div className="interest-visual record-visual" aria-hidden="true">
-            <span className="record-sleeve">
-              <span>
-                THE
-                <br />
-                LISTENING
-                <br />
-                <em>ROOM.</em>
-              </span>
-              <small>SIDE A · ETHAN’S COLLECTION</small>
-            </span>
-            <span className="decorative-record">
-              <span>ew.</span>
-            </span>
-            <span className="visual-tag">33⅓ RPM / NO SKIP BUTTON</span>
+          <div className="interest-visual record-preview">
+            <Image
+              src="https://d3nlnb6o0sfl9e.cloudfront.net/vinyl/covers/d380ffc0-d51c-46ed-be0c-53e5399f67d7.jpg"
+              alt="Portrait in Jazz by Bill Evans Trio, from my collection"
+              fill
+              sizes="(max-width: 700px) 90vw, 50vw"
+            />
           </div>
           <div className="interest-caption">
             <div>
-              <span className="eyebrow">BEST ENJOYED SLOWLY</span>
               <h3>Vinyl collection</h3>
             </div>
             <span className="round-arrow" aria-hidden="true">

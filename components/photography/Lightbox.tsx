@@ -116,7 +116,7 @@ export default function Lightbox({
         <div className="lightbox-image">
           {imageState === "loading" && (
             <span className="lightbox-message" role="status">
-              Loading the moment…
+              Loading photo…
             </span>
           )}
           {imageState === "error" && (

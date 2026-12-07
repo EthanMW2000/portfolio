@@ -4,9 +4,9 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer content-width">
       <Link href="/" className="footer-name">
-        Ethan Wells<span className="accent">.</span>
+        Ethan Wells
       </Link>
-      <span>A work in progress. Just like the good stuff.</span>
+      <span>Work, photos, and records.</span>
       <a href="https://github.com/EthanMW2000" target="_blank" rel="noreferrer">
         GitHub ↗
       </a>

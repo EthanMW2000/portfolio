@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/", label: "Overview", number: "01" },
-  { href: "/photography", label: "Photography", number: "02" },
-  { href: "/vinyl", label: "Vinyl", number: "03" },
+  { href: "/", label: "Home" },
+  { href: "/photography", label: "Photography" },
+  { href: "/vinyl", label: "Vinyl" },
 ];
 
 export default function SiteNav() {
@@ -18,10 +18,10 @@ export default function SiteNav() {
       </a>
       <div className="site-nav content-width">
         <Link href="/" className="wordmark" aria-label="Ethan Wells home">
-          ew<span>.</span>
+          Ethan Wells
         </Link>
         <nav aria-label="Main navigation">
-          {links.map(({ href, label, number }) => {
+          {links.map(({ href, label }) => {
             const active =
               href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
@@ -31,7 +31,6 @@ export default function SiteNav() {
                 className={active ? "active" : ""}
                 aria-current={active ? "page" : undefined}
               >
-                <span className="nav-number">{number}</span>
                 {label}
               </Link>
             );

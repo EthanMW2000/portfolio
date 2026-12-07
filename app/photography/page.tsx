@@ -9,30 +9,25 @@ export default async function PhotographyPage() {
     <>
       <header className="collection-heading">
         <div>
-          <p className="eyebrow">02 / PHOTOGRAPHY</p>
-          <h1>
-            Life, in
-            <br />
-            <em>still frames.</em>
-          </h1>
+          <p className="eyebrow">PHOTOGRAPHY</p>
+          <h1>My photos</h1>
           <p className="body-copy">
-            Places I’ve been. People I love. The little things that make me stop
-            and look.
+            Photos I’ve taken, organized by album. Open a photo to see it full
+            size and check the camera settings.
           </p>
         </div>
         <div className="collection-aside">
           <span className="big-number">
             {String(photoCount).padStart(2, "0")}
           </span>
-          <span className="eyebrow">MOMENTS & COUNTING</span>
+          <span className="eyebrow">PHOTOS</span>
         </div>
       </header>
       <PhotoNav />
       {albums.length === 0 ? (
         <div className="empty-state">
-          <p className="eyebrow">THE PHOTO JOURNAL</p>
-          <h2>More moments to come.</h2>
-          <p>The first album hasn’t made it here yet. Check back soon.</p>
+          <h2>No albums yet</h2>
+          <p>I haven’t added any photos here yet.</p>
         </div>
       ) : (
         <div

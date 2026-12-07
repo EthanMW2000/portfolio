@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Photography",
   description:
-    "Life in still frames. A collection of photographs by Ethan Wells.",
+    "Photos by Ethan Wells, organized by album with full-size images and camera settings.",
 };
 
 export default function PhotographyLayout({

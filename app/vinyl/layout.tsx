@@ -5,9 +5,9 @@ import SiteFooter from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "The listening room",
+  title: "Vinyl collection",
   description:
-    "An ongoing collection of records. Browse Ethan Wells’ vinyl shelves, one album at a time.",
+    "Ethan Wells’ record collection, with album artwork, track lists, and a search by artist or title.",
 };
 
 export default function VinylLayout({ children }: { children: ReactNode }) {
