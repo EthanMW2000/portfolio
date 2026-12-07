@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <SiteNav />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Intro />
         <About />
         <Experience />

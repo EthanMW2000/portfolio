@@ -31,9 +31,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
         <ThemeRegistry>{children}</ThemeRegistry>
         <Analytics />
       </body>
