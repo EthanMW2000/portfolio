@@ -1,59 +1,33 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import Box from "@mui/material/Box";
 import type { Photo } from "@/types";
 
-interface MasonryItemProps {
+export default function MasonryItem({
+  photo,
+  onClick,
+  index,
+}: {
   photo: Photo;
   onClick: () => void;
-}
-
-export default function MasonryItem({ photo, onClick }: MasonryItemProps) {
-  const [loaded, setLoaded] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    if (imgRef.current?.complete) {
-      setLoaded(true);
-    }
-  }, []);
-
+  index: number;
+}) {
+  const album = photo.album.replace(/[-_]/g, " ");
   return (
-    <Box
+    <button
+      type="button"
+      className="photo-button"
       onClick={onClick}
-      sx={{
-        cursor: "pointer",
-        borderRadius: 1,
-        overflow: "hidden",
-        position: "relative",
-        bgcolor: "action.hover",
-        "&:hover .overlay": { opacity: 1 },
-      }}
+      aria-label={`Open photograph ${index + 1} from ${album}`}
     >
       <img
-        ref={imgRef}
         src={photo.thumbnailUrl}
-        alt="Photograph"
-        onLoad={() => setLoaded(true)}
-        style={{
-          width: "100%",
-          display: "block",
-          opacity: loaded ? 1 : 0,
-          transition: "opacity 0.4s ease",
-        }}
+        alt={`Photograph ${index + 1} from ${album}`}
+        loading="lazy"
       />
-      <Box
-        className="overlay"
-        sx={{
-          position: "absolute",
-          inset: 0,
-          bgcolor: "rgba(0,0,0,0.15)",
-          opacity: 0,
-          transition: "opacity 0.2s ease",
-        }}
-      />
-    </Box>
+      <span className="photo-open" aria-hidden="true">
+        ↗
+      </span>
+    </button>
   );
 }

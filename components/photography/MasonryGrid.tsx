@@ -24,21 +24,22 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
 
   const handlePrev = useCallback(() => {
     setSelectedIndex((prev) =>
-      prev !== null ? (prev - 1 + photos.length) % photos.length : null
+      prev !== null ? (prev - 1 + photos.length) % photos.length : null,
     );
   }, [photos.length]);
 
   const handleNext = useCallback(() => {
     setSelectedIndex((prev) =>
-      prev !== null ? (prev + 1) % photos.length : null
+      prev !== null ? (prev + 1) % photos.length : null,
     );
   }, [photos.length]);
 
   if (photos.length === 0) {
     return (
-      <Box sx={{ py: 4, textAlign: "center", color: "text.secondary" }}>
-        No photos found.
-      </Box>
+      <div className="empty-state">
+        <h2>More moments to come.</h2>
+        <p>No photographs in this collection yet.</p>
+      </div>
     );
   }
 
@@ -46,11 +47,11 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
     <>
       <Box
         sx={{
-          columnCount: { xs: 1, sm: 2, md: 3 },
-          columnGap: 2,
+          columnCount: { xs: 2, md: 3 },
+          columnGap: { xs: 1.5, sm: 2.5 },
           "& > *": {
             breakInside: "avoid",
-            mb: 2,
+            mb: { xs: 1.5, sm: 2.5 },
           },
         }}
       >
@@ -58,6 +59,7 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
           <MasonryItem
             key={photo.key}
             photo={photo}
+            index={index}
             onClick={() => handleOpen(index)}
           />
         ))}
@@ -66,6 +68,8 @@ export default function MasonryGrid({ photos }: MasonryGridProps) {
       {selectedIndex !== null && (
         <Lightbox
           photo={photos[selectedIndex]}
+          index={selectedIndex}
+          total={photos.length}
           onClose={handleClose}
           onPrev={handlePrev}
           onNext={handleNext}

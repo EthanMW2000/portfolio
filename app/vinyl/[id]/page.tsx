@@ -6,7 +6,9 @@ interface VinylDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default async function VinylDetailPage({ params }: VinylDetailPageProps) {
+export default async function VinylDetailPage({
+  params,
+}: VinylDetailPageProps) {
   const { id } = await params;
   const record = await getRecordWithTracks(id);
 

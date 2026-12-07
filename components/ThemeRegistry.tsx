@@ -1,20 +1,16 @@
 "use client";
 
-import { useState, useMemo, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import createCache from "@emotion/cache";
 import { useServerInsertedHTML } from "next/navigation";
 import { CacheProvider } from "@emotion/react";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import useMediaQuery from "@mui/material/useMediaQuery";
 import { getTheme } from "@/lib/theme";
 
-export function ThemeRegistry({ children }: { children: ReactNode }) {
-  const prefersDark = useMediaQuery("(prefers-color-scheme: dark)", {
-    defaultMatches: true,
-  });
-  const theme = useMemo(() => getTheme(prefersDark ? "dark" : "light"), [prefersDark]);
+const theme = getTheme("light");
 
+export function ThemeRegistry({ children }: { children: ReactNode }) {
   const [cache] = useState(() => {
     const c = createCache({ key: "mui" });
     c.compat = true;

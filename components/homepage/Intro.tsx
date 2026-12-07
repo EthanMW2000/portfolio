@@ -1,56 +1,54 @@
-import Container from "@mui/material/Container";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import Image from "next/image";
 
 export function Intro() {
   return (
-    <Box
-      id="home"
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "linear-gradient(170deg, #1b2541 0%, #0f1729 100%)",
-        color: "#fff",
-      }}
-    >
-      <Container maxWidth="md">
-        <Typography variant="h1" sx={{ color: "#fff", mb: 1 }}>
-          Ethan Wells
-        </Typography>
-        <Typography variant="h2" sx={{ color: "rgba(255,255,255,0.7)", mb: 3 }}>
-          Software Engineer
-        </Typography>
-
-        <Typography
-          variant="body1"
-          sx={{ fontSize: "1.125rem", maxWidth: 560, color: "rgba(255,255,255,0.8)" }}
-        >
-          I build across the <strong>full stack</strong> — from frontend
-          interfaces to APIs, databases, and <strong>cloud infrastructure</strong>.
-        </Typography>
-
-        <Button
-          variant="contained"
-          href="#about"
-          endIcon={<ArrowForwardIcon />}
-          size="large"
-          sx={{
-            mt: 4,
-            bgcolor: "rgba(255,255,255,0.15)",
-            color: "#fff",
-            border: "1px solid rgba(255,255,255,0.25)",
-            "&:hover": {
-              bgcolor: "rgba(255,255,255,0.25)",
-            },
-          }}
-        >
-          Discover More
-        </Button>
-      </Container>
-    </Box>
+    <section className="home-hero content-width" aria-labelledby="hero-heading">
+      <div className="hero-copy">
+        <p className="eyebrow">
+          <span className="status-dot" /> SOFTWARE ENGINEER AT MOLEX
+        </p>
+        <h1 id="hero-heading">
+          Ideas into
+          <br />
+          <em>useful things.</em>
+        </h1>
+        <p className="hero-description">
+          I’m Ethan Wells. I build software with AI, follow my curiosity, and
+          care about what makes something worth using.
+        </p>
+        <div className="hero-actions">
+          <a className="button button-dark" href="#work">
+            A little about my work <span aria-hidden="true">↘</span>
+          </a>
+          <a className="text-link" href="mailto:ethanmw2000@gmail.com">
+            Let’s talk <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <figure className="hero-portrait">
+        <div className="portrait-image">
+          <Image
+            src="/professional-headshot.jpeg"
+            alt="Ethan Wells"
+            fill
+            priority
+            sizes="(max-width: 700px) 85vw, 380px"
+          />
+        </div>
+        <figcaption>
+          <span>THE PERSON BEHIND THE PROJECTS</span>
+          <span className="portrait-signature">Hello, I’m Ethan.</span>
+        </figcaption>
+        <span className="portrait-index" aria-hidden="true">
+          ALWAYS CURIOUS / STILL BUILDING
+        </span>
+      </figure>
+      <div className="hero-bottom">
+        <span>Engineer by trade. Collector by nature.</span>
+        <a href="#beyond">
+          There’s more below <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
   );
 }

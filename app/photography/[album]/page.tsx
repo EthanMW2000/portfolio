@@ -1,31 +1,39 @@
 import { notFound } from "next/navigation";
-import Typography from "@mui/material/Typography";
+import Link from "next/link";
 import MasonryGrid from "@/components/photography/MasonryGrid";
+import PhotoNav from "@/components/photography/PhotoNav";
 import { getAlbumPhotos } from "@/lib/photography";
 
-interface AlbumPageProps {
+export default async function AlbumPage({
+  params,
+}: {
   params: Promise<{ album: string }>;
-}
-
-function formatAlbumName(slug: string): string {
-  return slug
-    .replace(/[-_]/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
-export default async function AlbumPage({ params }: AlbumPageProps) {
+}) {
   const { album } = await params;
   const photos = await getAlbumPhotos(album);
-
-  if (photos.length === 0) {
-    notFound();
-  }
-
+  if (!photos.length) notFound();
+  const name = album
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
   return (
     <>
-      <Typography variant="h3" color="text.primary" sx={{ mb: 3, fontWeight: 700 }}>
-        {formatAlbumName(album)}
-      </Typography>
+      <Link className="back-link" href="/photography">
+        ← Back to the albums
+      </Link>
+      <header className="collection-heading">
+        <div>
+          <p className="eyebrow">02 / PHOTOGRAPHY / AN ALBUM</p>
+          <h1>{name}</h1>
+          <p className="body-copy">A few moments, kept together.</p>
+        </div>
+        <div className="collection-aside">
+          <span className="big-number">
+            {String(photos.length).padStart(2, "0")}
+          </span>
+          <span className="eyebrow">PHOTOGRAPHS</span>
+        </div>
+      </header>
+      <PhotoNav />
       <MasonryGrid photos={photos} />
     </>
   );

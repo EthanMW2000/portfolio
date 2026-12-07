@@ -13,23 +13,23 @@ export function getTheme(mode: PaletteMode) {
     palette: {
       mode,
       primary: {
-        main: isDark ? "#c8cdd8" : "#1b2541",
+        main: isDark ? "#f4f1ea" : "#242820",
       },
       secondary: {
-        main: isDark ? "#05a3b0" : "#048a95",
+        main: isDark ? "#efaa8d" : "#a44227",
       },
       background: {
-        default: isDark ? "#0f1117" : "#fafafa",
-        paper: isDark ? "#14161e" : "#ffffff",
+        default: isDark ? "#20231e" : "#f6f4ed",
+        paper: isDark ? "#292d26" : "#fffdf7",
       },
       text: {
-        primary: isDark ? "#e8e8ed" : "#1b2541",
-        secondary: isDark ? "#9ca3af" : "#4a5568",
+        primary: isDark ? "#f4f1ea" : "#242820",
+        secondary: isDark ? "#bbbdb5" : "#686b61",
       },
       divider: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
     },
     typography: {
-      fontFamily: "inherit",
+      fontFamily: "var(--font-sans), sans-serif",
       h1: {
         fontSize: "3.5rem",
         fontWeight: 700,
@@ -80,7 +80,8 @@ export function getTheme(mode: PaletteMode) {
             backgroundColor: isDark ? "#14161e" : "#ffffff",
             border,
             boxShadow: "none",
-            transition: "border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out",
+            transition:
+              "border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out",
             "&:hover": {
               borderColor: isDark
                 ? "rgba(255,255,255,0.14)"
