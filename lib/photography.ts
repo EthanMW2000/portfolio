@@ -1,4 +1,10 @@
-import { listFolder, listAlbumFolders, buildPhoto, parseExif } from "@/lib/s3";
+import {
+  listFolder,
+  listAlbumFolders,
+  buildPhoto,
+  parseExif,
+  isPublishedPhoto,
+} from "@/lib/s3";
 import type { Album, Photo } from "@/types";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
@@ -16,8 +22,7 @@ export const getPhotoExif = unstable_cache(
       process.env.S3_WEB_PREFIX,
     );
     if (!webKey) return null;
-    const published = await listFolder(key);
-    if (!published.includes(key)) return null;
+    if (!(await isPublishedPhoto(key))) return null;
     return parseExif(webKey);
   },
   ["published-photo-exif"],

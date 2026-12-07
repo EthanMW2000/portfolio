@@ -53,6 +53,20 @@ export async function listAlbumFolders(): Promise<string[]> {
     .map((p) => p.replace(thumbnailPrefix, "").replace(/\/$/, ""));
 }
 
+export async function isPublishedPhoto(thumbnailKey: string): Promise<boolean> {
+  const response = await s3.send(
+    new ListObjectsV2Command({
+      Bucket: bucket,
+      Prefix: thumbnailKey,
+      MaxKeys: 1,
+    }),
+    { abortSignal: AbortSignal.timeout(10000) },
+  );
+  return (
+    response.Contents?.some((object) => object.Key === thumbnailKey) ?? false
+  );
+}
+
 export async function parseExif(key: string): Promise<ExifData> {
   if (!isPhotographyWebKey(key, webPrefix))
     throw new Error("Invalid photography key");
