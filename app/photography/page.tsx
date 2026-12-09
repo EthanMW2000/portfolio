@@ -34,7 +34,7 @@ export default async function PhotographyPage() {
             <p className="eyebrow">FEATURED</p>
             <h2 id="featured-title">Favorites</h2>
           </div>
-          <MasonryGrid photos={featured} />
+          <MasonryGrid photos={featured} layout="grid" />
         </section>
       )}
       {albums.length === 0 ? (
