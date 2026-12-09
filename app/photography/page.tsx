@@ -1,9 +1,13 @@
 import AlbumCard from "@/components/photography/AlbumCard";
+import MasonryGrid from "@/components/photography/MasonryGrid";
 import PhotoNav from "@/components/photography/PhotoNav";
-import { getAlbums } from "@/lib/photography";
+import { getAlbums, getFeaturedPhotos } from "@/lib/photography";
 
 export default async function PhotographyPage() {
-  const albums = await getAlbums();
+  const [albums, featured] = await Promise.all([
+    getAlbums(),
+    getFeaturedPhotos(),
+  ]);
   const photoCount = albums.reduce((sum, album) => sum + album.photoCount, 0);
   return (
     <>
@@ -24,6 +28,15 @@ export default async function PhotographyPage() {
         </div>
       </header>
       <PhotoNav />
+      {featured.length > 0 && (
+        <section className="featured-section" aria-labelledby="featured-title">
+          <div className="featured-heading">
+            <p className="eyebrow">FEATURED</p>
+            <h2 id="featured-title">Favorites</h2>
+          </div>
+          <MasonryGrid photos={featured} layout="grid" />
+        </section>
+      )}
       {albums.length === 0 ? (
         <div className="empty-state">
           <h2>No albums yet</h2>

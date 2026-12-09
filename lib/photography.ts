@@ -9,6 +9,7 @@ import type { Album, Photo } from "@/types";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { webKeyForThumbnail } from "@/lib/photo-key";
+import { featuredPhotos } from "@/lib/featured";
 
 const thumbnailPrefix = process.env.S3_THUMBNAIL_PREFIX!;
 
@@ -58,6 +59,14 @@ export async function getAlbumPhotos(album: string): Promise<Photo[]> {
 export async function getAllPhotos(): Promise<Photo[]> {
   const keys = await listFolder(thumbnailPrefix);
   return keys.map(buildPhoto);
+}
+
+export async function getFeaturedPhotos(): Promise<Photo[]> {
+  const published = new Set(await listFolder(thumbnailPrefix));
+  return featuredPhotos
+    .map(({ key }) => `${thumbnailPrefix}${key}.webp`)
+    .filter((key) => published.has(key))
+    .map(buildPhoto);
 }
 
 function formatAlbumName(slug: string): string {
