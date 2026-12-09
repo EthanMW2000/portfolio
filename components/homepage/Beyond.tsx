@@ -28,6 +28,7 @@ export default function Beyond() {
               src={cover.src}
               alt={`A photograph from Ethan’s ${cover.place} collection`}
               fill
+              quality={90}
               sizes="(max-width: 700px) 90vw, 50vw"
             />
             <span className="visual-tag">{cover.place.toUpperCase()}</span>
