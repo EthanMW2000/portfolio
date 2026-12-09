@@ -1,10 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { cdnUrl } from "@/lib/aws";
+import { cdnDomain, cdnUrl } from "@/lib/aws";
 import { featuredPhotos } from "@/lib/featured";
 
-const cover = featuredPhotos[0];
+const cover = cdnDomain
+  ? {
+      src: cdnUrl(`${process.env.S3_WEB_PREFIX}${featuredPhotos[0].key}.webp`),
+      place: featuredPhotos[0].place,
+    }
+  : { src: "/table-rock.webp", place: "Table Rock" };
 
 export default function Beyond() {
   return (
@@ -20,7 +25,7 @@ export default function Beyond() {
         <Link href="/photography" className="interest-link">
           <div className="interest-visual photo-visual">
             <Image
-              src={cdnUrl(`${process.env.S3_WEB_PREFIX}${cover.key}.webp`)}
+              src={cover.src}
               alt={`A photograph from Ethan’s ${cover.place} collection`}
               fill
               sizes="(max-width: 700px) 90vw, 50vw"
