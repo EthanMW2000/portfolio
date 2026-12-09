@@ -5,9 +5,9 @@ export const featuredPhotos: { key: string; place: string }[] = [
   { key: "portugal-24/PT24-01", place: "Porto" },
   { key: "portugal-24/PT24-08", place: "Porto" },
   { key: "portugal-24/PT24-12", place: "Lisbon" },
-  { key: "table-rock-23/TRL23-07", place: "Table Rock" },
   { key: "portugal-24/PT24-26", place: "Lisbon" },
-  { key: "table-rock-20/TR20-04", place: "Table Rock" },
-  { key: "table-rock-20/TR20-12", place: "Grand Lake" },
   { key: "wichita-20/WI20-03", place: "Wichita" },
+  { key: "table-rock-20/TR20-12", place: "Grand Lake" },
+  { key: "table-rock-20/TR20-04", place: "Table Rock" },
+  { key: "table-rock-23/TRL23-07", place: "Table Rock" },
 ];
