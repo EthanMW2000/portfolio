@@ -534,6 +534,16 @@ h2 {
   background: var(--line);
   flex-shrink: 0;
 }
+.featured-section {
+  margin-bottom: 56px;
+}
+.featured-heading {
+  margin-bottom: 24px;
+}
+.featured-heading h2 {
+  font-size: 28px;
+  letter-spacing: -0.8px;
+}
 .album-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
