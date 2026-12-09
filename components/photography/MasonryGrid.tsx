@@ -76,6 +76,7 @@ export default function MasonryGrid({
             key={photo.key}
             photo={photo}
             index={index}
+            fullSize={layout === "grid"}
             onClick={(event) => {
               trigger.current = event.currentTarget;
               handleOpen(index);

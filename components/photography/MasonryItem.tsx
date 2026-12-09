@@ -9,10 +9,12 @@ export default function MasonryItem({
   photo,
   onClick,
   index,
+  fullSize = false,
 }: {
   photo: Photo;
   onClick: MouseEventHandler<HTMLButtonElement>;
   index: number;
+  fullSize?: boolean;
 }) {
   const album = photo.album.replace(/[-_]/g, " ");
   return (
@@ -23,7 +25,7 @@ export default function MasonryItem({
       aria-label={`Open photograph ${index + 1} from ${album}`}
     >
       <img
-        src={photo.thumbnailUrl}
+        src={fullSize ? photo.webUrl : photo.thumbnailUrl}
         alt={`Photograph ${index + 1} from ${album}`}
         loading="lazy"
       />
