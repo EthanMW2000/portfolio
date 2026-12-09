@@ -1,9 +1,11 @@
 export function About() {
   return (
     <section id="work" className="about-section content-width ruled-section">
-      <p className="eyebrow section-label">WORK</p>
-      <div>
+      <div className="section-heading">
+        <p className="eyebrow">WORK</p>
         <h2>AI at Molex</h2>
+      </div>
+      <div>
         <p className="large-copy">
           I’m on Molex’s AI solutions and engineering team, helping the business
           transform processes and giving teams AI tools to do it.

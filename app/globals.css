@@ -213,11 +213,11 @@ button {
 }
 .about-section {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 60px;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 70px;
 }
-.section-label {
-  padding-top: 10px;
+.about-section .large-copy {
+  margin-top: 0;
 }
 h2 {
   font-size: clamp(30px, 3.1vw, 44px);
@@ -983,10 +983,7 @@ h2 {
   .ruled-section {
     padding-block: 70px;
   }
-  .about-section {
-    grid-template-columns: 0.7fr 2fr;
-    gap: 30px;
-  }
+  .about-section,
   .work-section {
     gap: 40px;
   }
