@@ -27,7 +27,8 @@ export function Intro() {
             alt="Ethan Wells"
             fill
             priority
-            sizes="(max-width: 700px) 85vw, 380px"
+            quality={90}
+            sizes="(max-width: 700px) 85vw, 400px"
           />
         </div>
       </figure>
